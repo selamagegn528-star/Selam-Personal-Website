@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Selam</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top-header">
+<button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Open pages menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a href="index.html" class="logo">SELINA.</a>
+</header>
+<aside id="sidebar" class="sidebar"><nav aria-label="Pages"><ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="education.html">Education</a></li>
+<li><a href="hobbies.html">Hobbies</a></li>
+<li><a href="interest.html">Interests</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="goals.html">Goals</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul></nav></aside>
+
+<main class="container">
+<section class="page-heading">
+    <h1>Let’s <span class="highlight">talk</span></h1>
+    <p>
+        Find me on
+        <a class="highlight" href="https://www.linkedin.com/in/selam-agegn-9844393b1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        and
+        <a class="highlight" href="https://github.com/selamagegn528-star" target="_blank" rel="noopener noreferrer">GitHub</a>,
+        or write your message below.
+    </p>
+</section>
+
+<section class="section">
+    <div class="contact-grid">
+        <a class="contact-card reveal" href="mailto:selamagegn528@gmail.com"><span>Email</span><strong>selamagegn528@gmail.com</strong></a>
+        <a class="contact-card reveal" href="https://www.linkedin.com/in/selam-agegn-9844393b1" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>selam-agegn-9844393b1</strong></a>
+        <a class="contact-card reveal" href="https://github.com/selamagegn528-star" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>selamagegn528-star</strong></a>
+    </div>
+</section>
+
+<section class="section">
+    <form class="contact-form" id="contactForm">
+        <h2>Send me a message</h2>
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required>
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" minlength="5" placeholder="Write your message here..." required></textarea>
+        <button type="submit" class="btn">Send with my email app</button>
+        <p id="formStatus" role="status"></p>
+    </form>
+</section>
+</main>
+
+<footer>
+    <p>
+        <a class="highlight" href="https://www.linkedin.com/in/selam-agegn-9844393b1" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+        <a class="highlight" href="https://github.com/selamagegn528-star" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+    <p>© <span id="year"></span> Selam Agegn. All rights reserved.</p>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
