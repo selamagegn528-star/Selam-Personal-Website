@@ -1,42 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery | Selam</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Selam</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="top-header">
-<button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Open pages menu" aria-expanded="false" aria-controls="sidebar">☰</button>
-<a href="index.html" class="logo">SELINA.</a>
-</header>
-<aside id="sidebar" class="sidebar"><nav aria-label="Pages"><ul class="nav-links">
-<li><a href="index.html">Home</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="education.html">Education</a></li>
-<li><a href="hobbies.html">Hobbies</a></li>
-<li><a href="interest.html">Interests</a></li>
-<li><a href="gallery.html">Gallery</a></li>
-<li><a href="goals.html">Goals</a></li>
-<li><a href="contact.html">Contact</a></li>
-</ul></nav></aside>
-<main class="container">
-<p class="progress-note">🚧 In progress: photos are coming soon.</p>
-<section class="page-heading">
-    <h1>My <span class="highlight">Gallery</span></h1>
-    <p>A few things that matter to me.</p>
-</section>
-<section class="section">
-    <div class="gallery-grid">
-        <figure class="reveal"><div class="photo-soon">Coming soon</div><figcaption>A favorite memory</figcaption></figure>
-        <figure class="reveal"><div class="photo-soon">Coming soon</div><figcaption>Another favorite memory</figcaption></figure>
-       
-        
-    </div>
-</section>
-</main>
-<footer><p>© <span id="year"></span> Selina Agegn. All rights reserved.</p></footer>
-<script src="js/script.js"></script>
+<body class="no-bg">
+
+    <header class="top-header">
+        <button id="sidebarToggle" class="sidebar-toggle" type="button"
+                aria-label="Open pages menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <a href="index.html" class="logo">SELAM.</a>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+        <nav aria-label="Pages">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="interest.html">Interests</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="container">
+        <section class="page-heading">
+            <h1>My <span class="highlight">Gallery</span></h1>
+            <p>A few of my favorite things.</p>
+        </section>
+
+        <section class="section">
+            <div class="gallery-grid">
+
+                <figure class="photo">
+                    <div class="photo-frame">
+                        <img data-photo="book,books,my favorite book" alt="My favorite book">
+                    </div>
+                    <figcaption>My favorite book</figcaption>
+                </figure>
+
+                <figure class="photo">
+                    <div class="photo-frame">
+                        <img data-photo="series,serie,my favorite series" alt="My favorite series">
+                    </div>
+                    <figcaption>My favorite series</figcaption>
+                </figure>
+
+                <figure class="photo">
+                    <div class="photo-frame">
+                        <img data-photo="track1,track 1,track_1,my favorite track 1" alt="My favorite track 1">
+                    </div>
+                    <figcaption>My favorite track 1</figcaption>
+                </figure>
+
+                <figure class="photo">
+                    <div class="photo-frame">
+                        <img data-photo="track2,track 2,track_2,my favorite track 2" alt="My favorite track 2">
+                    </div>
+                    <figcaption>My favorite track 2</figcaption>
+                </figure>
+
+                <figure class="photo">
+                    <div class="photo-frame">
+                        <img data-photo="track3,track 3,track_3,my favorite track 3" alt="My favorite track 3">
+                    </div>
+                    <figcaption>My favorite track 3</figcaption>
+                </figure>
+
+            </div>
+
+            <p style="text-align:center; margin-top:28px;">
+                <a class="btn" href="hobbies.html">See my hobbies →</a>
+                <a class="btn btn-outline" href="contact.html">Contact me</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="mailto:selamagegn528@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/selam-agegn-9844393b1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p>© <span id="year">2026</span> Selam Agegn. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <!-- Gallery photos: tries several names and file types for each box -->
+    <script>
+        document.querySelectorAll("img[data-photo]").forEach(function (img) {
+            var names = img.dataset.photo.split(",");
+            var extensions = [
+                "jpg", "jpeg", "png", "webp", "jfif", "gif", "avif",
+                "JPG", "JPEG", "PNG", "jpg.jpg", "png.png", "jpeg.jpg"
+            ];
+            var tries = [];
+
+            names.forEach(function (name) {
+                extensions.forEach(function (ext) {
+                    tries.push("image/" + name.trim() + "." + ext);
+                });
+            });
+
+            var index = 0;
+
+            function tryNext() {
+                if (index >= tries.length) {
+                    console.warn("Gallery: no image found for", img.dataset.photo);
+                    img.remove();
+                    return;
+                }
+                img.src = encodeURI(tries[index]);
+                index++;
+            }
+
+            img.onerror = tryNext;
+            tryNext();
+        });
+    </script>
+
 </body>
 </html>
